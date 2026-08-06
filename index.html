@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Glassmorphism Login</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f0c29;  /* Fallback */
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            overflow: hidden;
+        }
+
+        /* Animated Background Shapes */
+        .shape {
+            position: absolute;
+            filter: blur(60px);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            background: #ff007f;
+            border-radius: 50%;
+            top: 20%;
+            left: 30%;
+        }
+
+        .shape:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            background: #00f2fe;
+            border-radius: 50%;
+            bottom: 20%;
+            right: 30%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Glassmorphism Form Container */
+        .glass-container {
+            position: relative;
+            z-index: 2; /* Keeps form above shapes */
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px); /* This creates the glass effect */
+            -webkit-backdrop-filter: blur(15px);
+            text-align: center;
+        }
+
+        .glass-container h2 {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* Input Fields */
+        .input-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            outline: none;
+            color: #fff;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-box input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Button Styling */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            border: none;
+            border-radius: 30px;
+            color: #302b63;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #00f2fe;
+            color: #fff;
+            box-shadow: 0 0 15px #00f2fe;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Elements -->
+    <div class="shape"></div>
+    <div class="shape"></div>
+
+    <!-- Glass Form -->
+    <div class="glass-container">
+        <h2>Welcome Back</h2>
+        <form id="uniqueLoginForm">
+            <div class="input-box">
+                <input type="text" id="email" placeholder="Email Address" autocomplete="off">
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            <button type="submit" class="btn">Login Now</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('uniqueLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Page refresh rokne ke liye
+
+            // Values get karna
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            // Email check karne ke liye regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Form Validation with Alerts
+            if (email === "" || password === "") {
+                alert("⚠️ Error: Koi bhi field khali nahi honi chahiye!");
+            } 
+            else if (!emailRegex.test(email)) {
+                alert("❌ Error: Kripya ek valid email address enter karein.");
+            } 
+            else if (password.length < 6) {
+                alert("🔒 Error: Password kam se kam 6 characters ka hona chahiye.");
+            } 
+            else {
+                alert(`✨ Success! Login successful.\nWelcome, ${email} 🎉`);
+                this.reset(); // Form clear karne ke liye
+            }
+        });
+    </script>
+
+</body>
+</html>
